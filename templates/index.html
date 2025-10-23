@@ -9,15 +9,26 @@
 <body>
     <div class="chat-container">
         <h1>بوت الفجر 🌅</h1>
-        <div id="chat-box" class="chat-box">
-            <div class="message bot welcome">أهلاً بك! أنا بوت الفجر، مستشارك للقراءة. كيف يمكنني مساعدتك في رحلتك القرائية اليوم؟</div>
-        </div>
-        <form id="chat-form">
-             <textarea id="message" placeholder="اكتب رسالتك هنا..." required></textarea>
-            <button type="submit" id="send-btn">➤</button>
-        </form>
 
+        <div id="chat-box" class="chat-box">
+            <div class="message bot welcome">
+                🤖 أهلاً بك! أنا <strong>بوت الفجر</strong>  
+                يمكنك كتابة سؤالك أو رفع ملفات لتحليلها 📚
+            </div>
+        </div>
+
+        <div id="file-preview" class="file-preview" style="display:none;"></div>
+
+        <form id="chat-form" enctype="multipart/form-data">
+            <div class="input-area">
+                <textarea id="message" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+                <label for="file-input" id="upload-label" title="رفع ملف أو صورة">📎</label>
+                <input type="file" id="file-input" multiple accept=".txt,.pdf,.jpg,.jpeg,.png,.docx,.xlsx">
+                <button type="submit" id="send-btn">➤</button>
+            </div>
+        </form>
     </div>
+
     <script src="{{ url_for('static', filename='static.js') }}"></script>
 </body>
 </html>

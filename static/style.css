@@ -1,6 +1,5 @@
 body {
     background-color: #f2f6f9;
-    /* تأكد من ربط خط Tajawal في الـ HTML */
     font-family: 'Tajawal', sans-serif;
     display: flex;
     justify-content: center;
@@ -13,12 +12,12 @@ body {
     width: 95%;
     max-width: 450px;
     background: #fff;
-    border-radius: 20px; /* زيادة التدوير */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* ظل أفضل */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
     padding: 20px;
     display: flex;
     flex-direction: column;
-    max-height: 90vh; /* لتكون متجاوبة على الشاشات الأصغر */
+    max-height: 90vh;
 }
 
 h1 {
@@ -39,7 +38,6 @@ h1 {
     max-height: 70vh;
 }
 
-/* فقاعات الرسائل */
 .message {
     padding: 8px 12px;
     border-radius: 18px;
@@ -52,36 +50,63 @@ h1 {
 
 .user {
     float: left;
-    text-align: right;
     background-color: #0077b6;
     color: white;
-    margin-right: auto;
-    margin-left: 0;
 }
 
 .bot {
     float: right;
-    text-align: left;
     background-color: #e9ecef;
     color: #333;
-    font-weight: normal;
-    margin-left: auto;
-    margin-right: 0;
 }
 
-.bot.welcome {
-    background-color: #d1e7dd;
-    color: #0f5132;
+/* أيقونة الذكاء الاصطناعي */
+.ai-avatar {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #0077b6;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+/* النقاط المتحركة أثناء التفكير */
+.typing-indicator {
+    display: inline-block;
+    width: 30px;
     text-align: center;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-    float: none;
+}
+.typing-indicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 1px;
+    background-color: #0077b6;
+    border-radius: 50%;
+    animation: typing 1.2s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
 }
 
-/* نموذج الإرسال */
+/* حقل الإدخال */
 #chat-form {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
     gap: 8px;
 }
 
@@ -92,6 +117,17 @@ h1 {
     border: 1px solid #ddd;
     font-family: inherit;
     font-size: 15px;
+    resize: none;
+    overflow: hidden;
+}
+
+#upload-label {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#file-input {
+    display: none;
 }
 
 #send-btn {
@@ -101,16 +137,325 @@ h1 {
     border-radius: 50%;
     width: 45px;
     height: 45px;
-    min-width: 45px;
-    padding: 0;
     font-size: 20px;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-#send-btn:hover {
-    background-color: #005f8e;
+/* صندوق عرض الملفات */
+.file-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px dashed #ccc;
 }
+
+.file-item {
+    position: relative;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.file-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.file-item .remove-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    cursor: pointer;
+}
+/* ================================
+   📎 عرض الملفات والصور داخل المحادثة
+   ================================ */
+
+.sent-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+.chat-image {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.chat-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* 🗂️ الملفات غير الصور */
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #eef3f7;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-size: 14px;
+    color: #333;
+    position: relative;
+}
+
+.file-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.file-item span {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ❌ زر حذف الملفات */
+.remove-btn {
+    border: none;
+    background: #ff4d4d;
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    z-index: 2;
+}
+.remove-btn:hover {
+    background: #e04343;
+}
+
+/* 🧱 تحسين مظهر الصندوق الذي يظهر فيه الملفات قبل الإرسال */
+#file-preview {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    background: #f5f7fa;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    margin-bottom: 14px;
+    width: 90%;              /* 🔹 تمديد الصندوق بعرض المحادثة بالكامل */
+    height: auto;             /* 🔹 الطول يتكيف تلقائياً حسب الملفات */
+    border: 1px dashed #ccc;
+
+    /* 📌 تثبيت الصندوق في أعلى المحادثة */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    /* 🚫 إلغاء أي تمرير رأسي أو أفقي */
+    overflow: visible;
+}
+
+/* 🔸 تحسين مظهر الملفات داخل الصندوق */
+#file-preview .file-item {
+    width: 100px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#file-preview .file-item img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#file-preview .file-item span {
+    font-size: 13px;
+    color: #333;
+    margin-top: 4px;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.remove-btn {
+    border: none;
+    background: #ff4d4d;
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    transition: background 0.2s;
+}
+.remove-btn:hover {
+    background: #e04343;
+}
+
+
+#file-preview .file-item {
+    width: 90px;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+}
+
+/* 🖼️ تحسين شكل الصور داخل الصندوق قبل الإرسال */
+#file-preview .file-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+#file-preview .file-item span {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #555;
+}
+
+/* 🎞️ تنسيق للصور داخل الرد بعد الإرسال */
+.message .sent-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.message .sent-images img {
+    border-radius: 10px;
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+}
+
+/* 💬 تأثير تكبير الصور عند الضغط */
+.chat-image.enlarged {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    cursor: zoom-out;
+}
+
+/* خلفية تغطية عند تكبير الصور */
+#image-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+}
+
+
+
+
+
+/* ---------- تنسيق الردود من الذكاء الاصطناعي ---------- */
+.message.bot .ai-response h1,
+.message.bot .ai-response h2,
+.message.bot .ai-response h3 {
+    color: #005f8a;
+    margin: 8px 0 4px 0;
+    font-weight: 700;
+}
+
+.message.bot .ai-response p {
+    margin: 4px 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.message.bot .ai-response ul {
+    margin: 6px 0;
+    padding-right: 20px;
+}
+
+.message.bot .ai-response li {
+    margin-bottom: 4px;
+}
+
+.message.bot .ai-response strong {
+    color: #004e7c;
+}
+
+.message.bot .ai-response {
+    font-size: 15px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* حركة الكتابة */
+.typing {
+  border-right: 2px solid #0078d7;
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: caretBlink 0.8s infinite;
+}
+
+@keyframes caretBlink {
+  50% { border-color: transparent; }
+}
+
+/* تحسين شكل الإيموجي داخل الرد */
+.message.bot .ai-response span.emoji {
+  font-size: 1.1em;
+  margin-left: 4px;
+}
+
