@@ -1,0 +1,116 @@
+body {
+    background-color: #f2f6f9;
+    /* تأكد من ربط خط Tajawal في الـ HTML */
+    font-family: 'Tajawal', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    width: 95%;
+    max-width: 450px;
+    background: #fff;
+    border-radius: 20px; /* زيادة التدوير */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* ظل أفضل */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* لتكون متجاوبة على الشاشات الأصغر */
+}
+
+h1 {
+    text-align: center;
+    color: #0077b6;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.chat-box {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    background: #fafafa;
+    margin-bottom: 15px;
+    max-height: 70vh;
+}
+
+/* فقاعات الرسائل */
+.message {
+    padding: 8px 12px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    max-width: 85%;
+    clear: both;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+.user {
+    float: left;
+    text-align: right;
+    background-color: #0077b6;
+    color: white;
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.bot {
+    float: right;
+    text-align: left;
+    background-color: #e9ecef;
+    color: #333;
+    font-weight: normal;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.bot.welcome {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    text-align: center;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    float: none;
+}
+
+/* نموذج الإرسال */
+#chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+#message {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#send-btn {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    padding: 0;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#send-btn:hover {
+    background-color: #005f8e;
+}
